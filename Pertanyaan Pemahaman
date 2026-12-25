@@ -1,0 +1,68 @@
+Pertanyaan Pemahaman
+1. Jelaskan pengertian modularisasi program dan minimal tiga manfaatnya.
+
+Jawaban:
+
+Modularisasi program adalah teknik membagi program menjadi beberapa bagian atau modul berdasarkan fungsi dan tanggung jawab masing-masing. Tujuannya agar kode program lebih terstruktur dan mudah dikelola.
+
+Manfaat modularisasi:
+- Memudahkan pemeliharaan dan perbaikan kode.
+- Mengurangi penulisan kode yang berulang.
+- Memudahkan pengembangan aplikasi.
+- Memungkinkan penggunaan kembali kode pada halaman lain.
+2. Apa perbedaan include dan require ketika file yang dipanggil tidak ditemukan?
+
+Jawaban:
+- include akan menghasilkan peringatan (warning), tetapi proses program umumnya tetap dilanjutkan.
+- require akan menghasilkan error fatal sehingga proses program dihentikan.
+3. Mengapa require_once sesuai digunakan untuk memuat konfigurasi database?
+
+Jawaban:
+
+Karena require_once memastikan file konfigurasi database hanya dimuat satu kali. Hal ini mencegah pemanggilan file berulang yang dapat menyebabkan deklarasi variabel atau fungsi menjadi bermasalah. Selain itu, jika file konfigurasi tidak ditemukan, program akan dihentikan karena file tersebut wajib tersedia.
+
+4. Jelaskan perbedaan parameter, argumen, dan nilai return pada function.
+
+Jawaban:
+- Parameter adalah variabel yang ditentukan saat membuat atau mendeklarasikan function.
+- Argumen adalah nilai yang diberikan ketika function dipanggil.
+- Return adalah nilai yang dikembalikan oleh function kepada bagian program yang memanggilnya.
+
+5. Mengapa header dan footer sebaiknya dipisahkan dari konten halaman?
+
+Jawaban:
+
+Karena header dan footer merupakan bagian tampilan yang digunakan bersama oleh beberapa halaman. Dengan memisahkannya ke dalam file tersendiri, kita tidak perlu menulis ulang kode yang sama pada setiap halaman. Perubahan tampilan juga cukup dilakukan pada satu file sehingga lebih mudah dikelola.
+
+6. Apa fungsi index.php pada pola routing yang dipraktikkan?
+
+Jawaban:
+
+File index.php berfungsi sebagai pintu masuk utama aplikasi sekaligus pengatur pemanggilan halaman. File ini membaca parameter URL, menentukan halaman yang diminta, memeriksa rute yang tersedia, kemudian memuat file halaman yang sesuai.
+
+7. Mengapa router sebaiknya menggunakan whitelist rute?
+
+Jawaban:
+
+Whitelist rute digunakan untuk membatasi halaman yang boleh diakses hanya pada daftar rute yang telah ditentukan oleh aplikasi. Hal ini meningkatkan keamanan karena pengguna tidak dapat sembarangan memanggil file melalui parameter URL.
+
+8. Apa risiko jika input page langsung digabungkan menjadi path file yang di-require?
+
+Jawaban:
+
+Risikonya adalah path traversal, yaitu pengguna dapat memanipulasi parameter URL untuk mencoba mengakses file di luar direktori aplikasi. Hal ini dapat menyebabkan pemanggilan file yang tidak seharusnya diakses dan menimbulkan celah keamanan.
+
+9. Apa fungsi aturan RewriteCond dan RewriteRule pada .htaccess?
+
+Jawaban:
+- RewriteCond digunakan untuk menentukan kondisi sebelum aturan penulisan ulang URL dijalankan, misalnya memeriksa apakah file atau direktori sudah tersedia.
+- RewriteRule digunakan untuk mengubah atau mengarahkan URL ke alamat lain sesuai aturan yang ditentukan.
+Contohnya, URL /project/user/list dapat diarahkan ke index.php?page=user/list.
+
+10. Sebutkan bagian aplikasi CRUD yang paling tepat dipindahkan ke config, views, helpers, dan modules.
+
+Jawaban:
+- Config: Berisi konfigurasi aplikasi, seperti koneksi database.
+- Views: Berisi komponen tampilan bersama, seperti header, footer, dan dashboard.
+- Helpers: Berisi function umum, seperti validasi input dan format Rupiah.
+- Modules: Berisi fitur utama aplikasi CRUD, seperti menampilkan, menambah, mengubah, dan menghapus data pengguna atau barang.
